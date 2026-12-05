@@ -1,3 +1,5 @@
+import { asset } from "../lib/assets";
+
 // Routes a real image through the wsrv.nl proxy (fetched server-side on
 // their end, re-served from their CDN) so it isn't rejected by the source
 // site's own hotlink protection when loaded as a plain <img> here.
@@ -74,6 +76,9 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://spacespectrumltd.com/",
     screenshot: proxied("https://www.spacespectrumltd.com/images/og-home.jpg"),
     deliverables: ["Website", "Business Email", "Hosting", "Brand Identity"],
+    links: [
+      { label: "Logo Refresh Proposal (PDF)", url: asset("/documents/space-spectrum-logo-refresh-proposal.pdf") },
+    ],
   },
   {
     n: "04",
@@ -112,6 +117,9 @@ export const PROJECTS: Project[] = [
       { label: "Flagship projects delivered (H1 2026)", value: "8" },
       { label: "Marketing assets produced", value: "30+" },
       { label: "Industry expo represented", value: "IHTEF 9.0" },
+    ],
+    links: [
+      { label: "Product & Sales Brochure (PDF)", url: asset("/documents/elpazio-product-brochure.pdf") },
     ],
   },
   {
