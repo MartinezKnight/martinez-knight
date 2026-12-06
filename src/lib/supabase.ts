@@ -110,6 +110,32 @@ export async function submitDiscovery(data: Record<string, unknown>) {
   });
 }
 
+
+export async function requestPasswordReset(email: string, redirectTo: string) {
+  const { url, key } = config();
+  const response = await fetch(`${url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`, {
+    method: "POST",
+    headers: { apikey: key, "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.msg || data.message || "Unable to send password reset email.");
+  }
+}
+
+export async function updateRecoveredPassword(password: string, accessToken: string) {
+  const { url, key } = config();
+  const response = await fetch(`${url}/auth/v1/user`, {
+    method: "PUT",
+    headers: { apikey: key, Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.msg || data.message || "Unable to update password.");
+  return data;
+}
+
 export async function signIn(email: string, password: string) {
   const { url, key } = config();
   const response = await fetch(`${url}/auth/v1/token?grant_type=password`, {
