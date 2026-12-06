@@ -4,6 +4,7 @@ import Nav from "./components/Nav";
 import NoiseFilter from "./components/NoiseFilter";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Home from "./pages/Home";
+import DemoHome from "./pages/DemoHome";
 import About from "./pages/About";
 import Work from "./pages/Work";
 import Services from "./pages/Services";
@@ -36,8 +37,7 @@ function Footer() {
         {SOCIALS.map((s) => {
           const Icon = SOCIAL_ICONS[s.name];
           return (
-            <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer"
-              aria-label={s.name}
+            <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}
               className="inline-flex items-center gap-2 text-muted hover:text-cyan transition-colors">
               <Icon size={15} />
               <span>{s.name === "X" ? "X (Twitter)" : s.name}</span>
@@ -50,23 +50,19 @@ function Footer() {
         <Link to="/faq" className="hover:text-cyan transition-colors">FAQs</Link>
         <Link to="/sitemap" className="hover:text-cyan transition-colors">Sitemap</Link>
       </div>
-      <div className="px-4 text-center text-white/30">
-        Martinez Knight. Digital Infrastructure &amp; Business Transformation.
-      </div>
+      <div className="px-4 text-center text-white/30">Martinez Knight. Digital Infrastructure &amp; Business Transformation.</div>
     </footer>
   );
 }
 
-// Handles both: smooth-scrolling to a section hash on the home page,
-// and resetting scroll to top when landing on a fresh route/page.
 function ScrollManager() {
   const location = useLocation();
   useEffect(() => {
-    if (location.pathname === "/" && location.hash) {
+    if ((location.pathname === "/" || location.pathname === "/demo") && location.hash) {
       const id = location.hash.slice(1);
       const el = document.getElementById(id);
       if (el) {
-        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 80);
+        window.setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 80);
         return;
       }
     }
@@ -75,38 +71,41 @@ function ScrollManager() {
   return null;
 }
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  const isDemo = location.pathname === "/demo";
   return (
-    <BrowserRouter>
-      <div id="top" className="relative min-h-screen bg-bg" style={{ overflowX: "clip" }}>
-        <NoiseFilter />
-        <Nav />
-        <ScrollManager />
-        <main className="relative z-10">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/work" element={<Work />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/:slug" element={<ServiceDetail />} />
-            <Route path="/work/:slug" element={<ProjectDetail />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/career" element={<Career />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/business-discovery" element={<BusinessDiscovery />} />
-            <Route path="/internal/prospects" element={<ProspectPipeline />} />
-            <Route path="/training" element={<Training />} />
-            <Route path="/training/apply" element={<TrainingApply />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/sitemap" element={<Sitemap />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </BrowserRouter>
+    <div id="top" className={isDemo ? "min-h-screen" : "relative min-h-screen bg-bg"} style={{ overflowX: "clip" }}>
+      {!isDemo && <><NoiseFilter /><Nav /></>}
+      <ScrollManager />
+      <main className={isDemo ? "" : "relative z-10"}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/demo" element={<DemoHome />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/work/:slug" element={<ProjectDetail />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/career" element={<Career />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/business-discovery" element={<BusinessDiscovery />} />
+          <Route path="/internal/prospects" element={<ProspectPipeline />} />
+          <Route path="/training" element={<Training />} />
+          <Route path="/training/apply" element={<TrainingApply />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/sitemap" element={<Sitemap />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      {!isDemo && <><Footer /><WhatsAppButton /></>}
+    </div>
   );
+}
+
+function App() {
+  return <BrowserRouter><AppContent /></BrowserRouter>;
 }
 
 export default App;
