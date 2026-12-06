@@ -71,7 +71,6 @@ function ScrollManager() {
 }
 
 function AppContent() {
-  const location = useLocation();
   return (
     <div id="top" className="relative min-h-screen bg-bg" style={{ overflowX: "clip" }}>
       <NoiseFilter /><Nav />
