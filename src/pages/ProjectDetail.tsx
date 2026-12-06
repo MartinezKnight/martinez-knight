@@ -29,11 +29,12 @@ export default function ProjectDetail() {
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-5 sm:px-8 md:px-10">
+      <div className="max-w-6xl mx-auto">
       <FadeIn delay={0}>
         <Link to="/work" className="text-cyan text-sm uppercase tracking-widest mb-10 inline-block">
           Back to selected work
         </Link>
-        <div className="grid sm:grid-cols-[9rem_1fr] md:grid-cols-[10rem_1fr] gap-6 sm:gap-10 items-start mb-8">
+        <div className="grid sm:grid-cols-[9rem_1fr] md:grid-cols-[11rem_1fr] gap-6 sm:gap-10 items-start mb-8">
           {/* logo — the mark alone is enough to identify the brand, no backdrop needed
              to carry it; a small neutral card keeps dark wordmarks (Goodland, Geycci)
              legible against the page without reviving the old full-width gradient hero */}
@@ -67,10 +68,50 @@ export default function ProjectDetail() {
         </div>
       </FadeIn>
 
+      {/* reference links — shown up front, before scope of work; a visible
+         preview above the label, not a plain text link easy to scroll past */}
+      {project.links && (
+        <FadeIn delay={0.1}>
+          <div className="mb-14">
+            <p className="text-cyan text-xs uppercase tracking-wider mb-5">Additional materials</p>
+            <div className="flex flex-wrap gap-5">
+              {project.links.map((l) => (
+                <a
+                  key={l.url}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group w-full sm:w-64 rounded-xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-cyan/40 transition-colors"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-white/5 relative">
+                    {l.thumbnail ? (
+                      <img
+                        src={l.thumbnail}
+                        alt=""
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <FileText className="text-white/25" size={32} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="text-sm text-white/75 group-hover:text-cyan transition-colors leading-snug">{l.label}</span>
+                    <ExternalLink size={13} className="text-white/35 flex-shrink-0" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
+      )}
+
       {/* what we delivered */}
       {project.deliverables && (
         <FadeIn delay={0.12}>
-          <div className="max-w-4xl mb-14">
+          <div className="mb-14">
             <p className="text-cyan text-xs uppercase tracking-wider mb-3">Scope of work</p>
             <h2 className="text-white text-2xl font-semibold mb-5">What the engagement covered</h2>
             <div className="flex flex-wrap gap-2.5">
@@ -128,49 +169,9 @@ export default function ProjectDetail() {
         </FadeIn>
       )}
 
-      {/* reference links — a visible preview above the label, not a plain text
-         link easy to scroll past */}
-      {project.links && (
-        <FadeIn delay={0.15}>
-          <div className="max-w-4xl mb-14">
-            <p className="text-cyan text-xs uppercase tracking-wider mb-5">Additional materials</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {project.links.map((l) => (
-                <a
-                  key={l.url}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group rounded-xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-cyan/40 transition-colors"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-white/5 relative">
-                    {l.thumbnail ? (
-                      <img
-                        src={l.thumbnail}
-                        alt=""
-                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <FileText className="text-white/25" size={32} />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                    <span className="text-xs text-white/75 group-hover:text-cyan transition-colors leading-snug">{l.label}</span>
-                    <ExternalLink size={12} className="text-white/35 flex-shrink-0" />
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </FadeIn>
-      )}
-
       {project.stats && (
         <FadeIn delay={0.16}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mb-16">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mb-16">
             {project.stats.map((s) => (
               <div key={s.label} className="border-t border-white/15 pt-4">
                 <div className="text-cyan font-black text-2xl sm:text-3xl mb-1">{s.value}</div>
@@ -193,6 +194,7 @@ export default function ProjectDetail() {
           </Link>
         </div>
       </FadeIn>
+      </div>
     </div>
   );
 }
