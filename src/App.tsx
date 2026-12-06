@@ -4,7 +4,6 @@ import Nav from "./components/Nav";
 import NoiseFilter from "./components/NoiseFilter";
 import WhatsAppButton from "./components/WhatsAppButton";
 import Home from "./pages/Home";
-import DemoHome from "./pages/DemoHome";
 import About from "./pages/About";
 import Work from "./pages/Work";
 import Services from "./pages/Services";
@@ -58,7 +57,7 @@ function Footer() {
 function ScrollManager() {
   const location = useLocation();
   useEffect(() => {
-    if ((location.pathname === "/" || location.pathname === "/demo") && location.hash) {
+    if ((location.pathname === "/") && location.hash) {
       const id = location.hash.slice(1);
       const el = document.getElementById(id);
       if (el) {
@@ -73,15 +72,13 @@ function ScrollManager() {
 
 function AppContent() {
   const location = useLocation();
-  const isDemo = location.pathname === "/demo";
   return (
-    <div id="top" className={isDemo ? "min-h-screen" : "relative min-h-screen bg-bg"} style={{ overflowX: "clip" }}>
-      {!isDemo && <><NoiseFilter /><Nav /></>}
+    <div id="top" className="relative min-h-screen bg-bg" style={{ overflowX: "clip" }}>
+      <NoiseFilter /><Nav />
       <ScrollManager />
-      <main className={isDemo ? "" : "relative z-10"}>
+      <main className="relative z-10">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/demo" element={<DemoHome />} />
           <Route path="/about" element={<About />} />
           <Route path="/work" element={<Work />} />
           <Route path="/services" element={<Services />} />
@@ -99,7 +96,7 @@ function AppContent() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      {!isDemo && <><Footer /><WhatsAppButton /></>}
+      <Footer /><WhatsAppButton />
     </div>
   );
 }
