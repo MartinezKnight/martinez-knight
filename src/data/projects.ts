@@ -31,7 +31,7 @@ export interface Project {
   role?: string;
   contributions?: string[];
   videoUrl?: string;
-  links?: { label: string; url: string }[];
+  links?: { label: string; url: string; thumbnail?: string }[];
   /** Live client site — powers the "Visit Live Site" link and the Live/In
    * development badge on the Work page. Omit while still in development. */
   liveUrl?: string;
@@ -50,6 +50,13 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://goodland.africa/",
     screenshot: proxied("https://goodland.africa/wp-content/uploads/2026/08/hotel_hotel_2020_114622_22_900x550.jpg"),
     deliverables: ["Website", "Business Email", "Hosting"],
+    links: [
+      {
+        label: "Company Brochure 2025–2027 (PDF)",
+        url: asset("/documents/goodland-brochure-2025-2027.pdf"),
+        thumbnail: asset("/documents/thumbnails/goodland-brochure-2025-2027.png"),
+      },
+    ],
   },
   {
     n: "02",
@@ -63,6 +70,13 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://geycci.com/",
     screenshot: proxied("https://geycci.com/wp-content/uploads/2023/03/b-2-1.png"),
     deliverables: ["Website", "Business Email", "Hosting", "Booking System"],
+    links: [
+      {
+        label: "Sales Packages (PDF)",
+        url: asset("/documents/geycci-sales-packages.pdf"),
+        thumbnail: asset("/documents/thumbnails/geycci-sales-packages.png"),
+      },
+    ],
   },
   {
     n: "03",
@@ -77,7 +91,16 @@ export const PROJECTS: Project[] = [
     screenshot: proxied("https://www.spacespectrumltd.com/images/og-home.jpg"),
     deliverables: ["Website", "Business Email", "Hosting", "Brand Identity"],
     links: [
-      { label: "Logo Refresh Proposal (PDF)", url: asset("/documents/space-spectrum-logo-refresh-proposal.pdf") },
+      {
+        label: "Logo Refresh Proposal (PDF)",
+        url: asset("/documents/space-spectrum-logo-refresh-proposal.pdf"),
+        thumbnail: asset("/documents/thumbnails/space-spectrum-logo-refresh-proposal.png"),
+      },
+      {
+        label: "Company Profile (PDF)",
+        url: asset("/documents/space-spectrum-company-profile.pdf"),
+        thumbnail: asset("/documents/thumbnails/space-spectrum-company-profile.png"),
+      },
     ],
   },
   {
@@ -119,7 +142,16 @@ export const PROJECTS: Project[] = [
       { label: "Industry expo represented", value: "IHTEF 9.0" },
     ],
     links: [
-      { label: "Product & Sales Brochure (PDF)", url: asset("/documents/elpazio-product-brochure.pdf") },
+      {
+        label: "Product & Sales Brochure (PDF)",
+        url: asset("/documents/elpazio-product-brochure.pdf"),
+        thumbnail: asset("/documents/thumbnails/elpazio-product-brochure.png"),
+      },
+      {
+        label: "Company Profile (PDF)",
+        url: asset("/documents/elpazio-company-profile.pdf"),
+        thumbnail: asset("/documents/thumbnails/elpazio-company-profile.png"),
+      },
     ],
   },
   {

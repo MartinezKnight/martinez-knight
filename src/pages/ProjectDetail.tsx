@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink, FileText } from "lucide-react";
 import { PROJECTS } from "../data/projects";
 import { ContactButton, LiveProjectButton } from "../components/Buttons";
 import FadeIn from "../components/FadeIn";
@@ -33,50 +33,37 @@ export default function ProjectDetail() {
         <Link to="/work" className="text-cyan text-sm uppercase tracking-widest mb-10 inline-block">
           Back to selected work
         </Link>
-        <div className="flex items-center gap-2 mb-3">
-          <span className={`w-1.5 h-1.5 rounded-full ${project.liveUrl ? "bg-[#28c840]" : "bg-[#febc2e]"}`} />
-          <p className="text-cyan text-xs uppercase tracking-wider">{project.category}</p>
-          <span className="text-white/25 text-xs">/</span>
-          <p className="text-white/45 text-xs">{project.category.toLowerCase().includes("internal venture") ? "Martinez Knight venture" : "Client engagement"}</p>
-        </div>
-        <SectionHeading as="h1" className="mb-8">
-          {project.name}
-        </SectionHeading>
-        <p className="text-white/70 text-base sm:text-lg max-w-3xl leading-8 mb-8">{project.long}</p>
-        {project.liveUrl && (
-          <div className="mb-12">
-            <LiveProjectButton label="Visit Live Site" href={project.liveUrl} />
+        <div className="grid sm:grid-cols-[9rem_1fr] md:grid-cols-[10rem_1fr] gap-6 sm:gap-10 items-start mb-8">
+          {/* logo — the mark alone is enough to identify the brand, no backdrop needed
+             to carry it; a small neutral card keeps dark wordmarks (Goodland, Geycci)
+             legible against the page without reviving the old full-width gradient hero */}
+          <div className="w-24 sm:w-full shrink-0">
+            {project.logo ? (
+              <div className="rounded-2xl bg-white/95 p-4 flex items-center justify-center shadow-lg">
+                <img src={asset(project.logo)} alt={project.name} className="w-full h-auto max-h-16 sm:max-h-20 object-contain" />
+              </div>
+            ) : (
+              <div className="rounded-2xl aspect-square flex items-center justify-center" style={{ background: project.gradient }}>
+                <span className="font-black text-white/70 text-3xl sm:text-4xl select-none">{initials}</span>
+              </div>
+            )}
           </div>
-        )}
-      </FadeIn>
 
-      {/* brand mark panel */}
-      <FadeIn delay={0.1}>
-        <div
-          className="relative w-full max-w-4xl rounded-[40px] sm:rounded-[50px] flex items-center justify-center mb-6 overflow-hidden"
-          style={{ background: project.gradient, aspectRatio: "16/9" }}
-        >
-          <div
-            className="absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(45deg, #fff 0px, #fff 1px, transparent 1px, transparent 26px)",
-            }}
-          />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.25),transparent_55%)]" />
-          {project.logo ? (
-            <img src={asset(project.logo)} alt={project.name} className="relative max-h-[40%] max-w-[40%] object-contain drop-shadow-2xl" />
-          ) : (
-            <span className="relative font-black text-white/25 select-none" style={{ fontSize: "clamp(4rem, 14vw, 220px)" }}>
-              {initials}
-            </span>
-          )}
-          {!project.liveUrl && (
-            <div className="absolute top-5 right-5 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" />
-              <span className="text-white text-xs font-medium">In development</span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className={`w-1.5 h-1.5 rounded-full ${project.liveUrl ? "bg-[#28c840]" : "bg-[#febc2e]"}`} />
+              <p className="text-cyan text-xs uppercase tracking-wider">{project.category}</p>
+              <span className="text-white/25 text-xs">/</span>
+              <p className="text-white/45 text-xs">{project.category.toLowerCase().includes("internal venture") ? "Martinez Knight venture" : "Client engagement"}</p>
+              <span className="text-white/25 text-xs">/</span>
+              <p className="text-white/45 text-xs">{project.liveUrl ? "Live" : "In development"}</p>
             </div>
-          )}
+            <SectionHeading as="h1" className="mb-6">
+              {project.name}
+            </SectionHeading>
+            <p className="text-white/70 text-base sm:text-lg max-w-3xl leading-8 mb-8">{project.long}</p>
+            {project.liveUrl && <LiveProjectButton label="Visit Live Site" href={project.liveUrl} />}
+          </div>
         </div>
       </FadeIn>
 
@@ -141,22 +128,39 @@ export default function ProjectDetail() {
         </FadeIn>
       )}
 
-      {/* reference links */}
+      {/* reference links — a visible preview above the label, not a plain text
+         link easy to scroll past */}
       {project.links && (
         <FadeIn delay={0.15}>
           <div className="max-w-4xl mb-14">
-            <p className="text-cyan text-xs uppercase tracking-wider mb-3">Additional materials</p>
-            <div className="flex flex-col gap-2">
+            <p className="text-cyan text-xs uppercase tracking-wider mb-5">Additional materials</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {project.links.map((l) => (
                 <a
                   key={l.url}
                   href={l.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-white/70 hover:text-cyan transition-colors w-fit"
+                  className="group rounded-xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-cyan/40 transition-colors"
                 >
-                  {l.label}
-                  <ExternalLink size={12} />
+                  <div className="aspect-[4/3] overflow-hidden bg-white/5 relative">
+                    {l.thumbnail ? (
+                      <img
+                        src={l.thumbnail}
+                        alt=""
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <FileText className="text-white/25" size={32} />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                    <span className="text-xs text-white/75 group-hover:text-cyan transition-colors leading-snug">{l.label}</span>
+                    <ExternalLink size={12} className="text-white/35 flex-shrink-0" />
+                  </div>
                 </a>
               ))}
             </div>
