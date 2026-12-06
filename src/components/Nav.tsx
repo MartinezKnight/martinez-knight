@@ -107,6 +107,7 @@ export default function Nav() {
             </div>
 
             <Link to="/work" className={`text-sm font-medium transition-colors ${isActive("/work") || location.pathname.startsWith("/work/") ? "text-white" : "text-white/70 hover:text-white"}`}>Work</Link>
+            <Link to="/demo" className={`text-sm font-medium transition-colors ${isActive("/demo") ? "text-cyan" : "text-cyan/80 hover:text-cyan"}`}>3D Demo</Link>
             {LINKS.slice(2).map((l) => (
               <Link
                 key={l.to}
@@ -160,6 +161,7 @@ export default function Nav() {
             >
               About Us
             </Link>
+            <Link to="/demo" onClick={() => setOpen(false)} className="py-3 text-sm text-cyan border-b border-white/5">Explore 3D Demo</Link>
 
             <button
               onClick={() => setMobileServicesOpen((v) => !v)}
