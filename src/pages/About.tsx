@@ -21,8 +21,8 @@ function AnimatedText() {
   return (
     <p
       ref={ref}
-      className="text-white font-medium text-center leading-relaxed max-w-[680px] mx-auto"
-      style={{ fontSize: "clamp(1.05rem, 2vw, 1.4rem)" }}
+      className="text-white font-medium text-left leading-relaxed"
+      style={{ fontSize: "clamp(1.15rem, 2.1vw, 1.85rem)" }}
     >
       {chars.map((c, i) => {
         const start = i / chars.length;
@@ -120,170 +120,162 @@ const APPROACH = [
   },
 ];
 
+function SideHeading({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
+  return (
+    <div className="lg:col-span-4 lg:sticky lg:top-32 self-start">
+      <FadeIn delay={0}>
+        <p className="text-muted text-xs tracking-[0.3em] uppercase mb-4">{eyebrow}</p>
+        <SectionHeading>{children}</SectionHeading>
+      </FadeIn>
+    </div>
+  );
+}
+
 export default function About() {
   useTitle("About");
   return (
     <div className="min-h-screen pt-32 pb-24 px-5 sm:px-8 md:px-10">
-      <FadeIn delay={0}>
-        <p className="text-center text-muted text-xs tracking-[0.3em] uppercase mb-4">Our Story</p>
-        <SectionHeading as="h1" className="text-center mb-3">
-          About Us
-        </SectionHeading>
-        <p className="text-center text-white/35 text-xs mb-14">RC Number: 2732692 · Registered with the CAC of Nigeria</p>
-      </FadeIn>
+      <div className="max-w-[100rem] mx-auto">
+        {/* intro: title left, story right */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <FadeIn delay={0}>
+              <p className="text-muted text-xs tracking-[0.3em] uppercase mb-4">Our Story</p>
+              <SectionHeading as="h1" className="mb-4">About Us</SectionHeading>
+              <p className="text-white/40 text-xs">RC Number: 2732692 · Registered with the CAC of Nigeria</p>
+            </FadeIn>
+          </div>
+          <div className="lg:col-span-7">
+            <AnimatedText />
+          </div>
+        </div>
 
-      <AnimatedText />
+        {/* stats, full width */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 border-y border-white/10 mt-20">
+          {STATS.map((s, i) => (
+            <FadeIn key={s.label} delay={0.1 + i * 0.08}>
+              <div className="px-0 sm:px-10 py-8 first:sm:pl-0">
+                <div
+                  className="font-bold bg-clip-text text-transparent leading-none"
+                  style={{ fontSize: "clamp(2.6rem, 5vw, 4rem)", backgroundImage: "linear-gradient(120deg, #00d4e8, #1a8fff)" }}
+                >
+                  {s.value}
+                </div>
+                <div className="mt-3 text-white/50 text-xs uppercase tracking-wide leading-snug max-w-[16rem]">{s.label}</div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
 
-      <div className="max-w-3xl mx-auto flex items-stretch justify-center divide-x divide-white/10 mt-20 mb-4">
-        {STATS.map((s, i) => (
-          <FadeIn key={s.label} delay={0.1 + i * 0.08}>
-            <div className="text-center px-6 sm:px-10">
-              <div
-                className="font-bold bg-clip-text text-transparent leading-none"
-                style={{ fontSize: "clamp(2.2rem, 5vw, 3.4rem)", backgroundImage: "linear-gradient(120deg, #00d4e8, #1a8fff)" }}
-              >
-                {s.value}
-              </div>
-              <div className="mt-3 text-white/45 text-[11px] sm:text-xs uppercase tracking-wide leading-snug max-w-[9rem] mx-auto">
-                {s.label}
-              </div>
+        {/* vision & mission */}
+        <div className="mt-24 sm:mt-32 grid md:grid-cols-2 gap-6">
+          <FadeIn delay={0}>
+            <div className="liquid-glass rounded-2xl p-8 sm:p-10 h-full">
+              <p className="text-cyan text-xs uppercase tracking-widest mb-4">Vision</p>
+              <p className="text-white/80 text-base sm:text-lg leading-relaxed">
+                To be a globally recognized, client-centric firm that partners with organizations to build
+                sustainable human capital, drive data-based business insights, and foster innovative ventures
+                across industries.
+              </p>
             </div>
           </FadeIn>
-        ))}
-      </div>
+          <FadeIn delay={0.08}>
+            <div className="liquid-glass rounded-2xl p-8 sm:p-10 h-full">
+              <p className="text-cyan text-xs uppercase tracking-widest mb-4">Mission</p>
+              <p className="text-white/80 text-base sm:text-lg leading-relaxed">
+                To provide comprehensive and professional services in Human Resources, Data Research, Technology
+                Solutions, and Venture Capital, delivering measurable value and impact through innovative
+                approaches and operational excellence.
+              </p>
+            </div>
+          </FadeIn>
+        </div>
 
-      {/* vision & mission */}
-      <div className="max-w-4xl mx-auto mt-24 sm:mt-32 grid sm:grid-cols-2 gap-6">
-        <FadeIn delay={0}>
-          <div className="liquid-glass rounded-2xl p-7 h-full">
-            <p className="text-cyan text-xs uppercase tracking-widest mb-3">Vision</p>
-            <p className="text-white/75 text-sm leading-relaxed">
-              To be a globally recognized, client-centric firm that partners with organizations to build
-              sustainable human capital, drive data-based business insights, and foster innovative ventures
-              across industries.
-            </p>
-          </div>
-        </FadeIn>
-        <FadeIn delay={0.08}>
-          <div className="liquid-glass rounded-2xl p-7 h-full">
-            <p className="text-cyan text-xs uppercase tracking-widest mb-3">Mission</p>
-            <p className="text-white/75 text-sm leading-relaxed">
-              To provide comprehensive and professional services in Human Resources, Data Research, Technology
-              Solutions, and Venture Capital, delivering measurable value and impact through innovative
-              approaches and operational excellence.
-            </p>
-          </div>
-        </FadeIn>
-      </div>
-
-      {/* four business lines */}
-      <div className="max-w-5xl mx-auto mt-24 sm:mt-32">
-        <FadeIn delay={0}>
-          <p className="text-center text-muted text-xs tracking-[0.3em] uppercase mb-4">What We Do</p>
-          <h2 className="text-center font-serif font-semibold text-white text-2xl sm:text-3xl mb-14 max-w-2xl mx-auto">
-            Four business lines, one group.
-          </h2>
-        </FadeIn>
-        <div className="flex flex-col gap-6">
-          {DIVISIONS.map((d, i) => (
-            <FadeIn key={d.name} delay={i * 0.06} y={24}>
-              <div className={`rounded-2xl p-6 sm:p-7 ${d.featured ? "liquid-glass border border-cyan/25" : "border border-white/10"}`}>
-                <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                  <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0">
+        {/* four business lines */}
+        <div className="mt-24 sm:mt-32 grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <SideHeading eyebrow="What We Do">Four business lines, one group.</SideHeading>
+          <div className="lg:col-span-8 grid md:grid-cols-2 gap-6">
+            {DIVISIONS.map((d, i) => (
+              <FadeIn key={d.name} delay={i * 0.06} y={24} className="h-full">
+                <div className={`rounded-2xl p-6 sm:p-8 h-full ${d.featured ? "liquid-glass border border-cyan/25" : "border border-white/10"}`}>
+                  <div className="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center mb-5">
                     <d.icon size={20} className="text-cyan" />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-cyan text-[11px] uppercase tracking-widest mb-1">{d.tag}</p>
-                    <h3 className="text-white text-lg font-semibold mb-2">{d.name}</h3>
-                    <p className="text-white/60 text-sm leading-relaxed mb-4">{d.desc}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {d.services.map((s) => (
-                        <span key={s} className="text-xs text-white/70 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    {d.featured && (
-                      <Link to="/services" className="inline-block mt-4 text-sm text-cyan hover:underline">
-                        Explore our technology services →
-                      </Link>
-                    )}
+                  <p className="text-cyan text-[11px] uppercase tracking-widest mb-1">{d.tag}</p>
+                  <h3 className="text-white text-lg font-semibold mb-2">{d.name}</h3>
+                  <p className="text-white/60 text-sm leading-relaxed mb-4">{d.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {d.services.map((s) => (
+                      <span key={s} className="text-xs text-white/70 px-3 py-1.5 rounded-full border border-white/10 bg-white/[0.03]">{s}</span>
+                    ))}
                   </div>
-                </div>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-
-      {/* approach */}
-      <div className="max-w-5xl mx-auto mt-24 sm:mt-32">
-        <FadeIn delay={0}>
-          <p className="text-center text-muted text-xs tracking-[0.3em] uppercase mb-4">Our Approach</p>
-          <h2 className="text-center font-serif font-semibold text-white text-2xl sm:text-3xl mb-14 max-w-2xl mx-auto">
-            Results, delivered the right way.
-          </h2>
-        </FadeIn>
-        <div className="grid sm:grid-cols-2 gap-6">
-          {APPROACH.map((a, i) => (
-            <FadeIn key={a.title} delay={i * 0.06} y={20}>
-              <div className="border-t border-white/10 pt-5">
-                <h3 className="text-white font-semibold text-sm mb-2">{a.title}</h3>
-                <p className="text-white/55 text-sm leading-relaxed">{a.desc}</p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-
-      {/* team */}
-      <div className="max-w-4xl mx-auto mt-24 sm:mt-32">
-        <FadeIn delay={0}>
-          <p className="text-center text-muted text-xs tracking-[0.3em] uppercase mb-4">The Team</p>
-          <h2 className="text-center font-serif font-semibold text-white text-2xl sm:text-3xl mb-4">
-            One team, every discipline.
-          </h2>
-        </FadeIn>
-
-        {TEAM.length > 0 ? (
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-10">
-            {TEAM.map((m, i) => (
-              <FadeIn key={m.name} delay={0.1 + i * 0.06}>
-                <div className="liquid-glass rounded-2xl p-6 text-center">
-                  {m.photo ? (
-                    <img
-                      src={asset(m.photo)}
-                      alt={m.name}
-                      className="w-20 h-20 rounded-full object-cover mx-auto mb-4 border border-white/10"
-                    />
-                  ) : (
-                    <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 mx-auto mb-4 flex items-center justify-center text-white/40 text-lg font-semibold">
-                      {m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
-                    </div>
+                  {d.featured && (
+                    <Link to="/services" className="inline-block mt-4 text-sm text-cyan hover:underline">
+                      Explore our technology services →
+                    </Link>
                   )}
-                  <p className="text-white font-semibold text-sm">{m.name}</p>
-                  <p className="text-cyan text-xs mt-1">{m.role}</p>
-                  {m.bio && <p className="text-white/45 text-xs mt-3 leading-relaxed">{m.bio}</p>}
                 </div>
               </FadeIn>
             ))}
           </div>
-        ) : (
-          <FadeIn delay={0.15}>
-            <p className="text-center text-white/45 text-sm max-w-lg mx-auto mt-6 leading-relaxed">
-              Our team consists of qualified professionals across HR, data analytics, technology, and
-              venture capital, committed to continuous professional development. Individual team
-              profiles are on their way here.
-            </p>
-          </FadeIn>
-        )}
-      </div>
-
-      <FadeIn delay={0.2}>
-        <div className="flex justify-center mt-20">
-          <ContactButton label="Talk To Us" href="/contact?source=about-page" />
         </div>
-      </FadeIn>
+
+        {/* approach */}
+        <div className="mt-24 sm:mt-32 grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <SideHeading eyebrow="Our Approach">Results, delivered the right way.</SideHeading>
+          <div className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
+            {APPROACH.map((a, i) => (
+              <FadeIn key={a.title} delay={i * 0.06} y={20}>
+                <div className="border-t border-white/10 pt-5">
+                  <h3 className="text-white font-semibold text-base mb-2">{a.title}</h3>
+                  <p className="text-white/55 text-sm sm:text-base leading-relaxed">{a.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+
+        {/* team */}
+        <div className="mt-24 sm:mt-32 grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <SideHeading eyebrow="The Team">One team, every discipline.</SideHeading>
+          <div className="lg:col-span-8">
+            {TEAM.length > 0 ? (
+              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {TEAM.map((m, i) => (
+                  <FadeIn key={m.name} delay={0.1 + i * 0.06}>
+                    <div className="liquid-glass rounded-2xl p-6 text-center">
+                      {m.photo ? (
+                        <img src={asset(m.photo)} alt={m.name} className="w-20 h-20 rounded-full object-cover mx-auto mb-4 border border-white/10" />
+                      ) : (
+                        <div className="w-20 h-20 rounded-full bg-white/5 border border-white/10 mx-auto mb-4 flex items-center justify-center text-white/40 text-lg font-semibold">
+                          {m.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                        </div>
+                      )}
+                      <p className="text-white font-semibold text-sm">{m.name}</p>
+                      <p className="text-cyan text-xs mt-1">{m.role}</p>
+                      {m.bio && <p className="text-white/45 text-xs mt-3 leading-relaxed">{m.bio}</p>}
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+            ) : (
+              <FadeIn delay={0.15}>
+                <p className="text-white/55 text-base sm:text-lg leading-relaxed max-w-2xl">
+                  Our team consists of qualified professionals across HR, data analytics, technology, and
+                  venture capital, committed to continuous professional development. Individual team
+                  profiles are on their way here.
+                </p>
+              </FadeIn>
+            )}
+          </div>
+        </div>
+
+        <FadeIn delay={0.2}>
+          <div className="mt-20">
+            <ContactButton label="Talk To Us" href="/contact?source=about-page" />
+          </div>
+        </FadeIn>
+      </div>
     </div>
   );
 }

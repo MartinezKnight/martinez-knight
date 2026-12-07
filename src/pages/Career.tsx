@@ -54,12 +54,14 @@ export default function Career() {
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-5 sm:px-8 md:px-10">
+      <div className="max-w-[100rem] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-5 lg:sticky lg:top-28">
       <FadeIn delay={0}>
-        <p className="text-center text-cyan text-xs tracking-[0.3em] uppercase mb-4">Join Us</p>
-        <SectionHeading as="h1" className="text-center mb-6">
+        <p className="text-cyan text-xs tracking-[0.3em] uppercase mb-4">Join Us</p>
+        <SectionHeading as="h1" className="mb-6">
           Careers.
         </SectionHeading>
-        <p className="text-center text-white/60 max-w-lg mx-auto text-base leading-relaxed mb-2">
+        <p className="text-white/60 max-w-xl text-base leading-relaxed mb-2">
           Martinez Knight, formerly known as Martinez Knight HR Management and
           Consultancy, has roots in HR management and recruitment support,
           including our early work in Asaba, Delta State, Nigeria. Our background
@@ -72,8 +74,10 @@ export default function Career() {
         </p>
       </FadeIn>
 
+        </div>
+        <div className="lg:col-span-7">
       {/* candidate registration form */}
-      <div className="max-w-xl mx-auto mt-14 mb-16">
+      <div className="mb-16">
         <FadeIn delay={0.05}>
           <div className="liquid-glass rounded-2xl p-6 sm:p-10">
             {status === "sent" ? (
@@ -179,7 +183,7 @@ export default function Career() {
         </FadeIn>
       </div>
 
-      <div className="max-w-xl mx-auto flex flex-col items-center text-center">
+      <div className="flex flex-col items-stretch text-left">
         <FadeIn delay={0.1}>
           <p className="text-white/40 text-xs uppercase tracking-widest mb-4">Looking For A Role Right Now?</p>
           <a
@@ -205,6 +209,8 @@ export default function Career() {
             <TrainingAd />
           </div>
         </FadeIn>
+      </div>
+        </div>
       </div>
     </div>
   );

@@ -97,22 +97,23 @@ export default function Training() {
         style={{ background: "linear-gradient(135deg, #00d4e8, #1a8fff)" }}
       />
 
+      <div className="relative max-w-[100rem] mx-auto">
       {/* hero */}
       <FadeIn delay={0}>
-        <p className="text-center text-cyan text-xs tracking-[0.3em] uppercase mb-4">
+        <p className="text-cyan text-xs tracking-[0.3em] uppercase mb-4">
           Training &amp; Professional Development
         </p>
-        <SectionHeading as="h1" className="text-center mb-6 max-w-4xl mx-auto">
+        <SectionHeading as="h1" className="mb-6 max-w-5xl">
           Learn The Skills.
           <br />
           <span className="shiny-text">Build The Real Thing.</span>
         </SectionHeading>
-        <p className="text-center text-white/60 max-w-xl mx-auto text-base sm:text-lg leading-relaxed mb-10">
+        <p className="text-white/60 max-w-2xl text-base sm:text-lg leading-relaxed mb-10">
           Hands-on training in the tools and skills real digital businesses run
           on. Taught by the team that builds these for real clients, not from
           a textbook.
         </p>
-        <div className="flex justify-center">
+        <div className="flex">
           <Link
             to="/training/apply"
             className="inline-flex items-center gap-2 rounded-full bg-white text-black font-medium text-sm sm:text-base px-8 py-4 hover:bg-white/90 transition-colors"
@@ -124,20 +125,20 @@ export default function Training() {
       </FadeIn>
 
       {/* course catalog, by category */}
-      <div className="max-w-5xl mx-auto mt-24 mb-24">
+      <div className="mt-24 mb-24">
         <FadeIn delay={0}>
-          <p className="text-center text-white/40 text-xs uppercase tracking-widest mb-3">Course Catalog</p>
-          <h2 className="text-center text-white text-2xl sm:text-3xl font-semibold mb-14 max-w-xl mx-auto">
+          <p className="text-white/40 text-xs uppercase tracking-widest mb-3">Course Catalog</p>
+          <h2 className="text-white text-2xl sm:text-3xl font-semibold mb-14 max-w-xl">
             Pick the skill you want to build.
           </h2>
         </FadeIn>
-        <div className="flex flex-col gap-12">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-12 items-start">
           {CATALOG.map((group, gi) => (
             <div key={group.category}>
               <FadeIn delay={gi * 0.05}>
                 <p className="text-cyan text-xs uppercase tracking-widest mb-4">{group.category}</p>
               </FadeIn>
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid gap-4">
                 {group.courses.map((c, i) => (
                   <FadeIn key={c.name} delay={gi * 0.05 + i * 0.05} y={20}>
                     <div className="liquid-glass rounded-xl p-5 flex items-start gap-4 h-full">
@@ -156,13 +157,13 @@ export default function Training() {
       </div>
 
       {/* the generalist programme — 3 pillars */}
-      <div className="max-w-6xl mx-auto mb-24">
+      <div className="mb-24">
         <FadeIn delay={0}>
-          <p className="text-center text-white/40 text-xs uppercase tracking-widest mb-3">The Full Programme</p>
-          <h2 className="text-center text-white text-2xl sm:text-3xl font-semibold mb-2 max-w-2xl mx-auto">
+          <p className="text-white/40 text-xs uppercase tracking-widest mb-3">The Full Programme</p>
+          <h2 className="text-white text-2xl sm:text-3xl font-semibold mb-2 max-w-2xl">
             Or go deeper: become a full digital generalist.
           </h2>
-          <p className="text-center text-white/50 text-sm max-w-lg mx-auto mb-14">
+          <p className="text-white/50 text-sm max-w-lg mb-14">
             Our flagship track combines infrastructure, growth, and automation into one job-ready skill set.
           </p>
         </FadeIn>
@@ -190,7 +191,7 @@ export default function Training() {
 
       {/* format */}
       <FadeIn delay={0}>
-        <div className="max-w-3xl mx-auto text-center mb-24">
+        <div className="mb-24">
           <p className="text-white/40 text-xs uppercase tracking-widest mb-4">Format</p>
           <p className="text-white/70 text-base sm:text-lg leading-relaxed">
             2–3 live sessions a week (2 hours each), plus a weekly hands-on lab
@@ -202,9 +203,9 @@ export default function Training() {
       </FadeIn>
 
       {/* tracks */}
-      <div className="max-w-4xl mx-auto mb-24">
+      <div className="mb-24">
         <FadeIn delay={0}>
-          <p className="text-center text-white/40 text-xs uppercase tracking-widest mb-14">Choose Your Track</p>
+          <p className="text-white/40 text-xs uppercase tracking-widest mb-8">Choose Your Track</p>
         </FadeIn>
         <div className="grid sm:grid-cols-2 gap-6">
           {TRACKS.map((t, i) => (
@@ -243,7 +244,7 @@ export default function Training() {
 
       {/* final CTA */}
       <FadeIn delay={0}>
-        <div className="max-w-2xl mx-auto text-center">
+        <div className="">
           <h2 className="text-white text-2xl sm:text-3xl font-semibold mb-4">Ready to start?</h2>
           <p className="text-white/60 text-sm sm:text-base mb-8">
             Tell us who you are and what you want to learn. We will follow up with the next steps.
@@ -257,6 +258,7 @@ export default function Training() {
           </Link>
         </div>
       </FadeIn>
+      </div>
     </div>
   );
 }

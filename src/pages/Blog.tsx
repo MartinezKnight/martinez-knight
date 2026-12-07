@@ -70,18 +70,20 @@ export default function Blog() {
   useTitle("Blog");
   return (
     <div className="min-h-screen pt-32 pb-24 px-5 sm:px-8 md:px-10">
+      <div className="max-w-[100rem] mx-auto">
       <FadeIn delay={0}>
-        <p className="text-center text-cyan text-xs tracking-[0.3em] uppercase mb-4">Insights</p>
-        <SectionHeading as="h1" className="text-center mb-6">
+        <p className="text-cyan text-xs tracking-[0.3em] uppercase mb-4">Insights</p>
+        <SectionHeading as="h1" className="mb-6">
           The Blog.
         </SectionHeading>
-        <p className="text-center text-white/60 max-w-lg mx-auto text-base leading-relaxed mb-16">
+        <p className="text-white/60 max-w-2xl text-base leading-relaxed mb-16">
           We are developing original articles on digital infrastructure and business systems. In the meantime, explore these selected updates from across the technology industry.
         </p>
       </FadeIn>
 
+      <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
       {/* curated news */}
-      <div className="max-w-4xl mx-auto mb-20">
+      <div className="lg:col-span-7">
         <FadeIn delay={0}>
           <p className="text-white/40 text-xs uppercase tracking-widest mb-6">In The News</p>
         </FadeIn>
@@ -112,11 +114,11 @@ export default function Blog() {
       </div>
 
       {/* expos */}
-      <div className="max-w-4xl mx-auto mb-20">
+      <div className="lg:col-span-5">
         <FadeIn delay={0}>
           <p className="text-white/40 text-xs uppercase tracking-widest mb-6">Industry Expos &amp; Events</p>
         </FadeIn>
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid gap-4">
           {EXPOS.map((e, i) => (
             <FadeIn key={e.name} delay={i * 0.06} y={20}>
               <a
@@ -138,10 +140,13 @@ export default function Blog() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto">
+      </div>
+
+      <div>
         <FadeIn delay={0}>
           <TrainingAd />
         </FadeIn>
+      </div>
       </div>
     </div>
   );
