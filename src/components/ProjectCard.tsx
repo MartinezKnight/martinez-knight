@@ -1,6 +1,4 @@
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { LiveProjectButton } from "./Buttons";
 import { asset } from "../lib/assets";
 import type { Project } from "../data/projects";
@@ -74,25 +72,7 @@ function BrowserMock({ project }: { project: Project }) {
         </span>
       </div>
 
-      {project.screenshot ? (
-        <div className="aspect-[16/11] relative z-10 overflow-hidden bg-white">
-          <img
-            src={project.screenshot}
-            alt={`${project.name} website`}
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            loading="lazy"
-            onError={(e) => {
-              // if the proxy ever fails, hide the broken image rather than
-              // show a broken-image icon — the badge + chrome still read fine
-              (e.currentTarget as HTMLImageElement).style.display = "none";
-            }}
-          />
-          <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm rounded-full px-2.5 py-1 z-20">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#28c840]" />
-            <span className="text-white text-[10px] font-medium">Live site</span>
-          </div>
-        </div>
-      ) : (
+      <>
         <div className="aspect-[16/11] bg-white p-3.5 flex flex-col gap-3 relative z-10">
           <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 bg-black/70 backdrop-blur-sm rounded-full px-2.5 py-1 z-20">
             <span className={`w-1.5 h-1.5 rounded-full ${project.liveUrl ? "bg-[#28c840]" : "bg-[#febc2e]"}`} />
@@ -136,17 +116,15 @@ function BrowserMock({ project }: { project: Project }) {
             ))}
           </div>
         </div>
-      )}
+      </>
     </motion.div>
   );
 }
 
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const navigate = useNavigate();
   const reverse = index % 2 === 1;
   const summary =
     project.desc ?? (project.long.length > 220 ? project.long.slice(0, 220).trim() + "…" : project.long);
-  const go = () => navigate(`/work/${project.slug}`);
 
   return (
     <motion.div
@@ -161,14 +139,9 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         <span className="absolute -top-5 -left-3 font-black text-white/10 leading-none text-6xl md:text-7xl select-none pointer-events-none z-0">
           {project.n}
         </span>
-        <button type="button" onClick={go} aria-label={`View ${project.name} case study`} className="block w-full cursor-pointer text-left rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan focus-visible:outline-offset-4">
-          <div className="relative z-10">
-            <BrowserMock project={project} />
-          </div>
-          <span className="relative z-10 flex items-center gap-1.5 text-cyan text-xs font-semibold uppercase tracking-wider mt-4">
-            Explore case study <ArrowUpRight size={14} />
-          </span>
-        </button>
+        <div className="relative z-10">
+          <BrowserMock project={project} />
+        </div>
       </div>
 
       {/* text panel */}
@@ -208,10 +181,13 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         )}
 
         <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={go} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-semibold uppercase tracking-wider text-black transition-colors hover:bg-cyan">
-            Read case study <ArrowUpRight size={14} />
-          </button>
-          {project.liveUrl && <LiveProjectButton label="Visit live site" href={project.liveUrl} />}
+          {project.liveUrl ? (
+            <LiveProjectButton label="Visit live site" href={project.liveUrl} />
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs uppercase tracking-wider text-white/60">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" /> In development
+            </span>
+          )}
         </div>
       </div>
     </motion.div>
