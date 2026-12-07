@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import SectionHeading from "./SectionHeading";
 
 const ROW1 = [
   "Website Development", "Business Email", "Hosting & Infrastructure",
@@ -64,9 +65,9 @@ export default function MarqueeSection() {
 
   return (
     <section ref={sectionRef} className="pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden" aria-label="Technology and business capabilities">
-      <div className="mx-auto max-w-5xl px-5 sm:px-8 mb-8 text-center">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8 mb-10 text-center">
         <p className="text-white/45 text-xs uppercase tracking-[0.18em]">Capabilities</p>
-        <h2 className="mt-3 text-white text-2xl sm:text-3xl font-semibold tracking-tight">Technology that supports the way you work.</h2>
+        <SectionHeading className="mt-3">Technology that supports the way you work.</SectionHeading>
         <p className="mt-3 mx-auto max-w-2xl text-white/55 text-sm sm:text-base leading-relaxed">From your online presence to the systems behind daily operations, we help bring essential business tools together.</p>
       </div>
       <div className="flex flex-col gap-3">
