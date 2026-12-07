@@ -78,7 +78,7 @@ body {
 .shiny-text {
   background-image: linear-gradient(
     to right,
-    #050608 0%, #0B2551 15%, #A4F4FD 35%, #00d4e8 50%, #0B2551 65%, #050608 85%, #050608 100%
+    #1a8fff 0%, #00d4e8 25%, #A4F4FD 50%, #00d4e8 75%, #1a8fff 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;

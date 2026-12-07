@@ -25,12 +25,12 @@ const STEPS = [
 function Overview() {
   return (
     <>
-      <div className="grid grid-cols-3 gap-3 mb-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 mb-5">
         {PILLARS.map((s, i) => (
           <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.12 }} className="liquid-glass rounded-xl p-3 sm:p-4">
-            <p className="text-white/45 text-[10px] sm:text-[11px] uppercase tracking-wide mb-2 leading-tight">{s.label}</p>
-            <p className="text-white text-lg sm:text-xl font-semibold">{s.value}</p>
-            <p className="text-[#00d4e8] text-[11px] mt-1 leading-tight">{s.delta}</p>
+            <p className="text-white/45 text-[9px] sm:text-[11px] uppercase tracking-wide mb-2 leading-tight break-words">{s.label}</p>
+            <p className="text-white text-base sm:text-xl font-semibold">{s.value}</p>
+            <p className="text-[#00d4e8] text-[10px] sm:text-[11px] mt-1 leading-tight">{s.delta}</p>
           </motion.div>
         ))}
       </div>
@@ -61,22 +61,22 @@ function CRM() {
     return () => { clearTimeout(a); clearTimeout(b); };
   }, []);
   const card = (n: string, v: string) => (
-    <motion.div layout transition={{ type: "spring", stiffness: 260, damping: 28 }} className="rounded-lg bg-white/[0.06] border border-white/10 p-2.5">
-      <p className="text-white text-xs font-medium">{n}</p>
-      <p className="text-white/40 text-[11px]">{v}</p>
+    <motion.div layout transition={{ type: "spring", stiffness: 260, damping: 28 }} className="rounded-lg bg-white/[0.06] border border-white/10 p-2 sm:p-2.5">
+      <p className="text-white text-[11px] sm:text-xs font-medium leading-tight">{n}</p>
+      <p className="text-white/40 text-[10px] sm:text-[11px] leading-tight mt-0.5">{v}</p>
     </motion.div>
   );
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid grid-cols-3 gap-2 sm:gap-3">
       {cols.map((c, ci) => (
-        <div key={c} className="rounded-xl bg-white/[0.03] border border-white/10 p-3 min-h-[250px]">
-          <p className="text-white/50 text-[11px] uppercase tracking-wide mb-3">{c}</p>
+        <div key={c} className="rounded-xl bg-white/[0.03] border border-white/10 p-2 sm:p-3 min-h-[200px] sm:min-h-[250px]">
+          <p className="text-white/50 text-[10px] sm:text-[11px] uppercase tracking-wide mb-2 sm:mb-3 truncate">{c}</p>
           <div className="flex flex-col gap-2">
             {ci === 0 && <>{card("New enquiry", "From website form")}{moved === 0 && card("New enquiry", "From WhatsApp")}</>}
             {ci === 1 && moved === 1 && card("New enquiry", "Proposal sent")}
             {ci === 2 && moved === 2 && card("New enquiry", "Onboarded")}
           </div>
-          {ci === 1 && moved === 1 && <p className="mt-3 text-[11px] text-[#00d4e8]">Follow-up scheduled automatically</p>}
+          {ci === 1 && moved === 1 && <p className="mt-2 sm:mt-3 text-[10px] sm:text-[11px] text-[#00d4e8] leading-tight">Follow-up scheduled automatically</p>}
         </div>
       ))}
     </div>
@@ -96,8 +96,8 @@ function Inbox() {
   const done = typed >= reply.length;
   const rows = [["Website form", "New enquiry", "Need a website for our business"], ["WhatsApp", "New message", "Can we book a call this week?"], ["Email", "New enquiry", "Question about hosting and support"]];
   return (
-    <div className="grid grid-cols-5 gap-3">
-      <div className="col-span-2 flex flex-col gap-2">
+    <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+      <div className="sm:col-span-2 flex flex-col gap-2">
         {rows.map((r, i) => (
           <motion.div key={r[2]} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.2 }} className={`rounded-lg p-2.5 border ${i === 0 ? "bg-white/10 border-white/20" : "bg-white/[0.03] border-white/10"}`}>
             <p className="text-[#1a8fff] text-[10px] font-medium">{r[0]}</p>
@@ -106,7 +106,7 @@ function Inbox() {
           </motion.div>
         ))}
       </div>
-      <div className="col-span-3 liquid-glass rounded-xl p-4 flex flex-col">
+      <div className="sm:col-span-3 liquid-glass rounded-xl p-4 flex flex-col">
         <p className="text-white/45 text-[11px] mb-2">Website form</p>
         <div className="rounded-lg bg-white/[0.06] p-3 text-sm text-white/80 mb-3 self-start max-w-[85%]">Need a website for our business. What does it take?</div>
         <div className="mt-auto rounded-lg border border-white/15 bg-black/30 p-3 text-sm text-white/80 min-h-[64px]">
@@ -137,7 +137,7 @@ function Automations() {
   ];
   return (
     <div>
-      <div className="grid grid-cols-4 gap-2 items-stretch">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-2 items-stretch">
         {nodes.map((n, i) => (
           <div key={n.t} className="relative">
             <motion.div animate={{ borderColor: step >= i ? "rgba(0,212,232,0.7)" : "rgba(255,255,255,0.1)", backgroundColor: step >= i ? "rgba(0,212,232,0.08)" : "rgba(255,255,255,0.03)" }} className="rounded-xl border p-3 h-full">
@@ -146,7 +146,7 @@ function Automations() {
               <p className="text-white/40 text-[11px] mt-0.5 leading-tight">{n.s}</p>
               {step >= i && <Check size={12} className="text-[#28c840] mt-2" />}
             </motion.div>
-            {i < 3 && <ArrowRight size={12} className="absolute -right-2.5 top-1/2 -translate-y-1/2 text-white/30 z-10" />}
+            {i < 3 && <ArrowRight size={12} className="hidden sm:block absolute -right-2.5 top-1/2 -translate-y-1/2 text-white/30 z-10" />}
           </div>
         ))}
       </div>
