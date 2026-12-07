@@ -14,17 +14,18 @@ export default function Work() {
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-5 sm:px-8 md:px-10">
+      <div className="max-w-[100rem] mx-auto">
       <FadeIn delay={0}>
-        <p className="text-center text-muted text-xs tracking-[0.3em] uppercase mb-4">Selected work and ventures</p>
-        <SectionHeading as="h1" className="text-center mb-6">
+        <p className="text-muted text-xs tracking-[0.3em] uppercase mb-4">Selected work and ventures</p>
+        <SectionHeading as="h1" className="mb-6">
           Work that connects
           <br />
           <span className="italic font-light">business and technology.</span>
         </SectionHeading>
-        <p className="text-center text-white/50 text-sm max-w-md mx-auto mb-10">
+        <p className="text-white/55 text-base max-w-xl mb-10">
           Explore selected client engagements and ventures across digital infrastructure, business systems, web development and growth.
         </p>
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-white/40 mb-12">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-white/40 mb-12">
           <span>{PROJECTS.filter((p) => !p.category.toLowerCase().includes("internal venture")).length} client and partner projects</span>
           <span>{PROJECTS.filter((p) => p.category.toLowerCase().includes("internal venture")).length} internal venture</span>
           <span>{PROJECTS.filter((p) => p.liveUrl).length} live platforms</span>
@@ -32,7 +33,7 @@ export default function Work() {
       </FadeIn>
 
       <FadeIn delay={0.1}>
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12 max-w-4xl mx-auto">
+        <div className="flex flex-wrap items-center gap-2.5 mb-12">
           {categories.map((c) => (
             <button
               key={c}
@@ -50,7 +51,7 @@ export default function Work() {
         </div>
       </FadeIn>
 
-      <div className="max-w-6xl mx-auto" aria-live="polite">
+      <div className="" aria-live="polite">
         <AnimatePresence mode="popLayout">
           {filtered.map((p, i) => (
             <motion.div
@@ -65,6 +66,7 @@ export default function Work() {
             </motion.div>
           ))}
         </AnimatePresence>
+      </div>
       </div>
     </div>
   );

@@ -83,23 +83,25 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-5 sm:px-8 md:px-10">
+      <div className="max-w-[100rem] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="lg:col-span-5 lg:sticky lg:top-28">
       <FadeIn delay={0}>
-        <p className="text-center text-cyan text-xs tracking-[0.3em] uppercase mb-6">Contact Martinez Knight</p>
-        <SectionHeading as="h1" className="text-center mb-6 max-w-3xl mx-auto">
+        <p className="text-cyan text-xs tracking-[0.3em] uppercase mb-6">Contact Martinez Knight</p>
+        <SectionHeading as="h1" className="mb-6">
           Let's Talk About
           <br />
           <span className="italic font-light">What Your Business Needs.</span>
         </SectionHeading>
-        <p className="text-center text-white/60 max-w-xl mx-auto mb-10 text-sm leading-relaxed">
+        <p className="text-white/60 max-w-xl mb-10 text-sm leading-relaxed">
           Whether you need a specific service, want to discuss a project, or have a general business enquiry, share a few details and our team will guide you to the right next step.
         </p>
       </FadeIn>
 
       {/* quick channels */}
       <FadeIn delay={0.08}>
-        <div className="max-w-3xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 mb-16">
-          <a href="tel:+2347039148743" className="text-center hover:opacity-80 transition-opacity">
-            <Phone size={20} className="text-cyan mx-auto mb-3" />
+        <div className="grid grid-cols-2 gap-6 mb-12">
+          <a href="tel:+2347039148743" className="hover:opacity-80 transition-opacity">
+            <Phone size={20} className="text-cyan mb-3" />
             <p className="text-white/40 text-xs uppercase tracking-widest mb-1.5">Call</p>
             <p className="text-white text-sm font-medium">+234 703 914 8743</p>
           </a>
@@ -107,19 +109,19 @@ export default function Contact() {
             href="https://wa.me/2347039148743"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-center hover:opacity-80 transition-opacity"
+            className="hover:opacity-80 transition-opacity"
           >
-            <MessageCircle size={20} className="text-cyan mx-auto mb-3" />
+            <MessageCircle size={20} className="text-cyan mb-3" />
             <p className="text-white/40 text-xs uppercase tracking-widest mb-1.5">WhatsApp</p>
             <p className="text-white text-sm font-medium">Chat with us</p>
           </a>
-          <a href="mailto:martinezknightlimited@gmail.com" className="text-center hover:opacity-80 transition-opacity">
-            <Mail size={20} className="text-cyan mx-auto mb-3" />
+          <a href="mailto:martinezknightlimited@gmail.com" className="hover:opacity-80 transition-opacity">
+            <Mail size={20} className="text-cyan mb-3" />
             <p className="text-white/40 text-xs uppercase tracking-widest mb-1.5">Email</p>
             <p className="text-white text-sm font-medium break-all">martinezknightlimited@gmail.com</p>
           </a>
-          <div className="text-center">
-            <MapPin size={20} className="text-cyan mx-auto mb-3" />
+          <div>
+            <MapPin size={20} className="text-cyan mb-3" />
             <p className="text-white/40 text-xs uppercase tracking-widest mb-1.5">Based in</p>
             <p className="text-white text-sm font-medium">Abuja, Nigeria</p>
           </div>
@@ -128,12 +130,12 @@ export default function Contact() {
 
       {/* labelled social profiles */}
       <FadeIn delay={0.1}>
-        <section aria-labelledby="social-profiles-heading" className="mx-auto mb-20 max-w-3xl">
-          <div className="mb-5 text-center">
+        <section aria-labelledby="social-profiles-heading" className="mb-4">
+          <div className="mb-5">
             <h2 id="social-profiles-heading" className="text-white text-lg font-semibold">Connect with Martinez Knight</h2>
             <p className="mt-2 text-sm text-white/50">Follow our work, updates and company news on social media.</p>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {SOCIALS.map((s) => {
               const Icon = SOCIAL_ICONS[s.name];
               return (
@@ -148,8 +150,10 @@ export default function Contact() {
         </section>
       </FadeIn>
 
+        </div>
+        <div className="lg:col-span-7">
       {/* lead form */}
-      <div className="max-w-3xl mx-auto mb-16">
+      <div className="mb-10">
         <FadeIn delay={0}>
           <div className="liquid-glass rounded-3xl border border-white/10 p-7 sm:p-11 shadow-2xl shadow-black/20">
             {status === "sent" ? (
@@ -204,11 +208,13 @@ export default function Contact() {
         </FadeIn>
       </div>
 
-      <div className="mx-auto max-w-2xl text-center">
+      <div className="text-center lg:text-left">
         <p className="text-sm text-white/55">Looking for a more detailed assessment of your organisation?</p>
         <Link to="/business-discovery" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan hover:text-white transition-colors">
           Explore Business Growth &amp; Discovery <ArrowRight size={15} />
         </Link>
+      </div>
+        </div>
       </div>
     </div>
   );
