@@ -1,4 +1,6 @@
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { LiveProjectButton } from "./Buttons";
 import { asset } from "../lib/assets";
 import type { Project } from "../data/projects";
@@ -135,14 +137,20 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       className="grid md:grid-cols-2 gap-8 md:gap-14 items-center py-14 md:py-20 border-t border-white/10 first:border-t-0 first:pt-0"
     >
       {/* visual panel — a browser-chrome mockup of the delivered site, not a flat gradient card */}
-      <div className={`group relative ${reverse ? "md:order-2" : "md:order-1"}`}>
+      <Link
+        to={`/work/${project.slug}`}
+        className={`group relative block ${reverse ? "md:order-2" : "md:order-1"}`}
+      >
         <span className="absolute -top-5 -left-3 font-black text-white/10 leading-none text-6xl md:text-7xl select-none pointer-events-none z-0">
           {project.n}
         </span>
         <div className="relative z-10">
           <BrowserMock project={project} />
         </div>
-      </div>
+        <div className="relative z-10 flex items-center gap-1.5 mt-3 text-xs text-white/50 transition-colors group-hover:text-cyan">
+          Explore case study <ArrowUpRight size={14} />
+        </div>
+      </Link>
 
       {/* text panel */}
       <div className={reverse ? "md:order-1" : "md:order-2"}>
@@ -188,6 +196,12 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               <span className="w-1.5 h-1.5 rounded-full bg-[#febc2e]" /> In development
             </span>
           )}
+          <Link
+            to={`/work/${project.slug}`}
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-semibold uppercase tracking-wider text-black transition-colors hover:bg-cyan"
+          >
+            Read case study <ArrowUpRight size={14} />
+          </Link>
         </div>
       </div>
     </motion.div>
