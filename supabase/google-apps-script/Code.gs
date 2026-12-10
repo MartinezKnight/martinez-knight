@@ -1,55 +1,65 @@
 /**
- * Martinez Knight prospect email sender.
- * Deploy this script as a Web App that executes as your Google account.
- * Replace the placeholder with a long random secret and use the same value
- * for GOOGLE_APPS_SCRIPT_SECRET in Supabase Edge Function Secrets.
+ * Martinez Knight notification mailer.
+ * Deploy as a Web App that executes as your Google account.
+ *
+ * Set MK_MAILER_SECRET in Apps Script Project Settings > Script Properties.
+ * The secret must match GOOGLE_APPS_SCRIPT_SECRET in Supabase Edge Function Secrets.
  */
-const SHARED_SECRET = "REPLACE_WITH_A_LONG_RANDOM_SECRET";
-
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
+    lock.waitLock(20000);
     const data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    if (!SHARED_SECRET || SHARED_SECRET === "REPLACE_WITH_A_LONG_RANDOM_SECRET" || data.secret !== SHARED_SECRET) {
-      return json({ success: false, error: "Unauthorized" });
-    }
+    const sharedSecret = PropertiesService.getScriptProperties().getProperty("MK_MAILER_SECRET");
+    if (!sharedSecret || data.secret !== sharedSecret) return json({ success: false, error: "Unauthorized" });
 
-    if (!data.adminEmail || !data.businessName) {
-      return json({ success: false, error: "Missing required email details" });
+    if (!data.adminEmail || !data.prospectEmail || !data.recordId) {
+      return json({ success: false, error: "Missing recipient or record identifier" });
     }
 
     const senderName = "Martinez Knight";
-    const adminSubject = "New prospect: " + data.businessName;
-    GmailApp.sendEmail(
+    const adminAccepted = sendOnce(
+      `mk_admin_${data.recordId}`,
       data.adminEmail,
-      adminSubject,
-      data.internalText || "A new prospect has submitted the business discovery form.",
-      {
-        htmlBody: data.internalHtml || "",
-        name: senderName,
-        ...(data.prospectEmail ? { replyTo: data.prospectEmail } : {}),
-      }
+      data.adminSubject || `New website submission: ${data.recordId}`,
+      data.internalText || "A new website form submission has been received.",
+      data.internalHtml || "",
+      data.prospectEmail
+    );
+    const acknowledgementAccepted = sendOnce(
+      `mk_ack_${data.recordId}`,
+      data.prospectEmail,
+      data.acknowledgementSubject || "We have received your submission | Martinez Knight",
+      data.acknowledgementText || "Thank you. We have received your submission and will review it.",
+      data.acknowledgementHtml || "",
+      data.adminEmail
     );
 
-    let acknowledgementSent = false;
-    if (data.prospectEmail) {
-      GmailApp.sendEmail(
-        data.prospectEmail,
-        "Thank You for Sharing Your Business Goals with Martinez Knight",
-        data.acknowledgementText || "Thank you. We have received your business discovery submission and will review it.",
-        {
-          htmlBody: data.acknowledgementHtml || "",
-          name: senderName,
-          replyTo: data.adminEmail,
-        }
-      );
-      acknowledgementSent = true;
-    }
-
-    return json({ success: true, internalSent: true, acknowledgementSent: acknowledgementSent });
+    return json({
+      success: adminAccepted && acknowledgementAccepted,
+      adminAccepted,
+      acknowledgementAccepted,
+    });
   } catch (error) {
     console.error(error);
     return json({ success: false, error: String(error) });
+  } finally {
+    try { lock.releaseLock(); } catch (_) { /* lock was not acquired */ }
   }
+}
+
+function sendOnce(key, recipient, subject, body, htmlBody, replyTo) {
+  const properties = PropertiesService.getScriptProperties();
+  if (properties.getProperty(key) === "sent") return true;
+
+  GmailApp.sendEmail(recipient, subject, body, {
+    htmlBody: htmlBody || body,
+    name: "Martinez Knight",
+    replyTo: replyTo,
+  });
+  // GmailApp accepted the message. This does not prove final inbox delivery.
+  properties.setProperty(key, "sent");
+  return true;
 }
 
 function json(value) {
