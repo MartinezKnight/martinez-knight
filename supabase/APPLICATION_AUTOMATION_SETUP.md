@@ -1,39 +1,66 @@
-# Application form automation setup
+# Career and Training application email automation
 
-The public Career and Training Application forms now write to separate, RLS-protected tables. They do not enter the sales prospect pipeline.
+The public Career and Training forms write to separate, RLS-protected tables. They do not enter the sales prospect pipeline. Each new submission should generate an internal administrator alert and an acknowledgement to the applicant.
 
-## 1. Run the database migration
+**The repository code does not prove the live automation is deployed.** Complete and verify every step below in the connected Google and Supabase projects.
 
-In Supabase Dashboard → SQL Editor, run the complete contents of `application_forms.sql` from this folder.
+## 1. Confirm the application tables
 
-## 2. Deploy the notification function
+In Supabase Dashboard → SQL Editor, run the complete contents of `application_forms.sql` if the two application tables and their policies have not already been created.
 
-Deploy the Edge Function in `functions/application-email/index.ts` with function name `application-email`. The `config.toml` entry disables JWT verification for this Database Webhook endpoint; the function independently validates the `x-webhook-secret` header.
+## 2. Configure the shared Google mailer
 
-Also redeploy the existing `prospect-email` Edge Function from `functions/prospect-email/index.ts`. Its updated version recognises contact-form submissions and uses the custom-domain URL for the private pipeline link.
+Use the same Google Apps Script project and Web App deployment described in `EMAIL_SETUP.md`.
 
-It reuses the existing Supabase Edge Function secrets:
+The current `supabase/google-apps-script/Code.gs` reads the secret from Apps Script **Project Settings → Script Properties**, property name `MK_MAILER_SECRET`. The matching value must be stored in Supabase as `GOOGLE_APPS_SCRIPT_SECRET`.
+
+If the Apps Script code changes, deploy a new version of the existing Web App deployment. Do not create a second mailer unless intentionally replacing the endpoint.
+
+## 3. Deploy both Supabase Edge Functions
+
+From the repository root:
+
+```bash
+supabase functions deploy prospect-email
+supabase functions deploy application-email
+```
+
+Both functions use the existing Supabase Function Secrets:
+
 - `WEBHOOK_SECRET`
 - `GOOGLE_APPS_SCRIPT_URL`
 - `GOOGLE_APPS_SCRIPT_SECRET`
 - `ADMIN_NOTIFICATION_EMAIL`
 
-Do not expose any of these values in the website.
+The `config.toml` entries disable JWT verification for these database-webhook endpoints. Each function independently checks the `x-webhook-secret` header. Do not expose any secret in the website.
 
-## 3. Add two Database Webhooks
+## 4. Configure the two application database webhooks
 
-In Supabase Dashboard → Database → Webhooks, create one webhook for each table below:
-- Table: `candidate_applications`; event: INSERT; type: Supabase Edge Function; function: `application-email`.
-- Table: `training_applications`; event: INSERT; type: Supabase Edge Function; function: `application-email`.
+In Supabase Dashboard → Database → Webhooks, create or verify:
 
-For both, send the header `x-webhook-secret` with the same value as the existing `WEBHOOK_SECRET`, and `Content-Type: application/json`.
+| Table | Event | Edge Function |
+|---|---|---|
+| `public.candidate_applications` | INSERT | `application-email` |
+| `public.training_applications` | INSERT | `application-email` |
 
-The existing `prospects` webhook must remain connected to `prospect-email`; do not replace it.
+For both webhooks, use method `POST`, header `x-webhook-secret` with the exact `WEBHOOK_SECRET` value, and `Content-Type: application/json`.
 
-## 4. Admin access
+Keep the existing `public.prospects` INSERT webhook connected to `prospect-email`. Do not replace it.
 
-The new tables allow public INSERT only when consent is true. Only authenticated users listed in `public.admin_users` can SELECT application records. No public SELECT, UPDATE or DELETE policy is created.
+## 5. Access control
 
-## 5. Test
+The application tables permit public INSERT only when consent is true. Only authenticated users listed in `public.admin_users` can SELECT application records. No public SELECT, UPDATE or DELETE policy is created.
 
-Submit one test Career registration and one Training application. Confirm each record appears in its corresponding table and that the admin notification and applicant acknowledgement arrive. Check spam folders during the initial test.
+## 6. Test Career and Training independently
+
+Use clearly labelled test submissions and inboxes you can access. For each form, confirm:
+
+1. The row appears in its matching Supabase table.
+2. The administrator inbox receives an alert with the submitted details.
+3. The applicant inbox receives the correct acknowledgement.
+4. The message is not only in Spam.
+5. Apps Script → **Executions** and Supabase Edge Function logs show successful processing.
+
+The notification code uses a record-specific send-once guard to reduce duplicate messages during webhook retries. A successful Gmail send call means Gmail accepted the message for processing; it does not prove final inbox delivery.
+
+The website success screen confirms database submission only. It is not a delivery receipt.
