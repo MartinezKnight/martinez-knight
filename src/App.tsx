@@ -44,6 +44,10 @@ function Footer() {
           );
         })}
       </nav>
+      <a href="https://g.page/r/CfQujfVLSpV9EBM/review" target="_blank" rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 text-muted hover:text-cyan transition-colors">
+        Leave us a review
+      </a>
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4">
         <Link to="/work" className="hover:text-cyan transition-colors">Work</Link>
         <Link to="/faq" className="hover:text-cyan transition-colors">FAQs</Link>
