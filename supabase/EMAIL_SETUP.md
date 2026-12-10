@@ -1,37 +1,35 @@
-# Activate prospect email notifications with your existing Gmail account
+# Activate website form email notifications
 
-The public form already saves each submission to the Supabase `prospects` table. This email workflow uses the Gmail account you already control, through Google Apps Script, so **you do not need a custom domain, business webmail, or a Resend account**.
+Contact and Business Growth & Discovery submissions are saved to the Supabase `prospects` table. This workflow sends an internal alert to the administrator and a receipt acknowledgement to the person who submitted the form.
 
-When activated, each new form submission triggers:
-- An internal alert to your admin inbox, including the prospect's details and a link to the private pipeline.
-- An acknowledgement email to the prospect, confirming receipt and explaining that Martinez Knight will review their requirements and follow up.
+## What is included
 
-## What is included in this repository
-
-- `supabase/functions/prospect-email/index.ts`: secure Supabase webhook handler.
+- `supabase/functions/prospect-email/index.ts`: authenticated Supabase webhook handler for Contact and Business Discovery.
 - `supabase/google-apps-script/Code.gs`: Gmail sender that runs under your Google account.
-- `supabase/config.toml`: Edge Function configuration.
+- `supabase/config.toml`: Edge Function JWT configuration.
 
-Email sending is **not active yet**. The Google Apps Script must be deployed, the function deployed, secrets added, and the database webhook created. The website form and database continue to work while this is being configured.
+**Repository code alone does not activate email.** The Apps Script web app, Supabase Edge Function, function secrets and database webhook must all be configured in the live services.
 
-## Step 1 — Create the Google mailer
+## 1. Configure the Google mailer
 
-1. Sign in to the Google account you want Martinez Knight emails to come from. The existing inbox noted for this setup is `martinezknightlimited@gmail.com`; use it if you still have access, or use another Gmail account you control.
-2. Open [Google Apps Script](https://script.google.com/) and create a **New project**.
-3. Delete the starter code and paste the complete contents of `supabase/google-apps-script/Code.gs` from this repository.
-4. Replace `REPLACE_WITH_A_LONG_RANDOM_SECRET` in the code with a long random value. Keep it private; you will enter the exact same value in Supabase in Step 3.
-5. Save the project with a name such as **Martinez Knight Prospect Mailer**.
+1. Sign in to the Google account that should send Martinez Knight emails. The setup has previously used `martinezknightlimited@gmail.com`; use it only if you still control it.
+2. Open [Google Apps Script](https://script.google.com/) and create a new project.
+3. Replace the editor contents with the complete current `supabase/google-apps-script/Code.gs` file from this repository.
+4. Open **Project Settings → Script Properties → Add script property**.
+5. Set the property name to `MK_MAILER_SECRET` and its value to a long, random secret. Do not put the secret in the source code or share it.
+6. Save the project.
 
-## Step 2 — Deploy the Google mailer as a Web App
+## 2. Deploy the Google mailer
 
-1. In Apps Script, select **Deploy → New deployment**.
-2. Click the gear icon and choose **Web app**.
-3. Set **Execute as** to **Me** (your Google account).
-4. Set **Who has access** to **Anyone**. The script itself checks the private shared secret before sending any email.
-5. Click **Deploy** and complete Google's authorisation prompts. Google may show an unverified-app warning because this is your own script; review that it is the script you just created before authorising.
-6. Copy the Web App URL ending in `/exec`. Do not share the secret or URL publicly.
+1. Select **Deploy → New deployment** and choose **Web app**.
+2. Set **Execute as** to **Me**.
+3. Set access to **Anyone**. The endpoint checks the private shared secret before sending messages.
+4. Deploy and complete Google's authorisation prompts.
+5. Copy the Web App URL ending in `/exec`. Keep it private.
 
-## Step 3 — Deploy the Supabase Edge Function
+If you change the Apps Script code later, create a new version through **Deploy → Manage deployments → Edit → New version → Deploy**. Keep the same deployment URL where possible.
+
+## 3. Deploy the Supabase Edge Function
 
 From the repository root, after installing the Supabase CLI and signing in:
 
@@ -41,50 +39,51 @@ supabase link --project-ref fpzpjhlwnaatvvcwzntr
 supabase functions deploy prospect-email
 ```
 
-## Step 4 — Add Supabase Function Secrets
+## 4. Configure Supabase Function Secrets
 
-In Supabase Dashboard → Project → Edge Functions → Secrets, add:
+In Supabase Dashboard → Project → Edge Functions → Secrets, set:
 
-| Name | Value |
+| Secret | Value |
 |---|---|
-| `GOOGLE_APPS_SCRIPT_URL` | The Web App URL copied in Step 2, ending in `/exec` |
-| `GOOGLE_APPS_SCRIPT_SECRET` | The exact random secret you placed in `Code.gs` |
-| `ADMIN_NOTIFICATION_EMAIL` | The Gmail inbox where you want to receive lead alerts; use `martinezknightlimited@gmail.com` if that is still your preferred inbox |
-| `WEBHOOK_SECRET` | A second, different long random secret for the Supabase database webhook |
+| `GOOGLE_APPS_SCRIPT_URL` | The Apps Script Web App URL ending in `/exec` |
+| `GOOGLE_APPS_SCRIPT_SECRET` | The exact value of Apps Script property `MK_MAILER_SECRET` |
+| `ADMIN_NOTIFICATION_EMAIL` | The administrator inbox for new-submission alerts |
+| `WEBHOOK_SECRET` | A second, different long random secret for the database webhook |
 
-Keep these secrets in Supabase Function Secrets only. Never put them in the website code, public repository files, or GitHub frontend variables. The Apps Script source contains a placeholder only; replace it privately in your own Apps Script editor.
+Never put these values in frontend code, public repository files, or website environment variables.
 
-## Step 5 — Create the Supabase Database Webhook
+## 5. Configure the prospects database webhook
 
-In Supabase Dashboard → Database → Webhooks → Create a new webhook:
+In Supabase Dashboard → Database → Webhooks, create or verify this webhook:
 
-1. Name: `prospect-email-notifications`.
-2. Table: `public.prospects`.
-3. Events: select **Insert** only.
-4. Type: **Supabase Edge Functions**.
-5. Function: `prospect-email`.
-6. Method: `POST`.
-7. Add header `x-webhook-secret` with the exact `WEBHOOK_SECRET` value from Step 4.
-8. Save the webhook.
+- Name: `prospect-email-notifications`
+- Table: `public.prospects`
+- Event: **INSERT** only
+- Type: **Supabase Edge Functions**
+- Function: `prospect-email`
+- Method: `POST`
+- Header: `x-webhook-secret: [the exact WEBHOOK_SECRET value]`
 
-The Edge Function validates this header before forwarding the event to Google Apps Script. Apps Script separately validates its own secret before sending.
+Do not create a second active INSERT webhook for the same function/table combination unless you intend to send duplicate emails.
 
-## Step 6 — Test the complete process
+## 6. Test both public forms
 
-Submit one clearly labelled test entry through the public form using an email inbox you can access. Confirm:
+Use clearly labelled test submissions and inboxes you can access. For each form, verify:
 
-- The row appears in Supabase Table Editor → `prospects`.
-- Your admin Gmail inbox receives the new-prospect alert.
-- The test prospect inbox receives the acknowledgement.
-- The private pipeline shows the same record after administrator sign-in.
+1. A row is created in Supabase Table Editor → `prospects`.
+2. The administrator receives the internal alert.
+3. The submitting email address receives the acknowledgement.
+4. The internal alert contains the actual submitted fields and a working private-pipeline link.
+5. The record appears in the private pipeline after administrator sign-in.
 
-Google Apps Script executions and errors can be reviewed in the Apps Script **Executions** panel. The Gmail account is subject to Google's sending limits and anti-abuse policies; avoid bulk or unsolicited email.
+The notification code uses a record-specific send-once guard to reduce duplicate messages if Supabase retries a webhook. Gmail accepting a send request is not proof of final inbox delivery; inspect Inbox, Spam and Apps Script → **Executions**. Also inspect Supabase Edge Function logs if the database row exists but a message is missing.
 
-If the database row is present but an email does not arrive, the lead itself is still stored. Check Apps Script → Executions and Supabase Edge Function logs.
+The website's success screen confirms that the database accepted the submission. It does not claim that email has been delivered.
 
-## Public and private routes
+## Routes
 
-- Public form: https://martinezknight.com/business-discovery
-- Private admin sign-in: https://martinezknight.com/internal/prospects
+- Contact: https://martinezknight.com/contact
+- Business Growth & Discovery: https://martinezknight.com/business-discovery
+- Private prospect pipeline: https://martinezknight.com/internal/prospects
 
-The footer's **Admin Sign In** link only opens the sign-in route. It does not expose prospect records; the dashboard still requires an authorised Supabase Auth account and the existing Row Level Security policies.
+The private pipeline still requires an authorised Supabase Auth account and the existing Row Level Security policies.
