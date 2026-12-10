@@ -147,6 +147,10 @@ export default function Contact() {
               );
             })}
           </div>
+          <a href="https://g.page/r/CfQujfVLSpV9EBM/review" target="_blank" rel="noopener noreferrer"
+            className="mt-4 flex min-h-14 items-center justify-center rounded-xl border border-cyan/30 bg-cyan/[.06] px-4 py-3 text-sm font-semibold text-cyan transition-colors hover:border-cyan/60 hover:bg-cyan/[.12]">
+            Leave us a review
+          </a>
         </section>
       </FadeIn>
 
