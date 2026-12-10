@@ -17,7 +17,6 @@ function doPost(e) {
       return json({ success: false, error: "Missing recipient or record identifier" });
     }
 
-    const senderName = "Martinez Knight";
     const adminAccepted = sendOnce(
       `mk_admin_${data.recordId}`,
       data.adminEmail,
@@ -49,16 +48,17 @@ function doPost(e) {
 }
 
 function sendOnce(key, recipient, subject, body, htmlBody, replyTo) {
-  const properties = PropertiesService.getScriptProperties();
-  if (properties.getProperty(key) === "sent") return true;
+  const cache = CacheService.getScriptCache();
+  if (cache.get(key) === "sent") return true;
 
   GmailApp.sendEmail(recipient, subject, body, {
     htmlBody: htmlBody || body,
     name: "Martinez Knight",
     replyTo: replyTo,
   });
-  // GmailApp accepted the message. This does not prove final inbox delivery.
-  properties.setProperty(key, "sent");
+  // Cache briefly to suppress immediate webhook retries without growing Script Properties forever.
+  // Gmail accepting the message does not prove final inbox delivery.
+  cache.put(key, "sent", 21600);
   return true;
 }
 
